@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: geomaster-safoura-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: NODE_ENV
+        value: production

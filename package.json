@@ -1,0 +1,8 @@
+{
+  "name": "geomaster-grade8",
+  "version": "2.0.0",
+  "private": true,
+  "description": "GeoMaster Grade 8 with secure AI backend",
+  "scripts": {"start": "node server.js"},
+  "engines": {"node": ">=20"}
+}

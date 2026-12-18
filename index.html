@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172554"><link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><title>GeoMaster | ریاضی هشتم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#172033;font-family:Vazirmatn,Tahoma,sans-serif}header{background:linear-gradient(125deg,#172554,#1d4ed8,#0891b2);color:white;padding:20px max(16px,calc((100% - 1100px)/2)) 24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:15px;overflow:hidden;background:#ffffff25;display:grid;place-items:center}.logo img{width:100%;height:100%;object-fit:cover}h1{font-size:23px;margin:0;font-weight:900}.sub{font-size:12px;opacity:.85}.creator{margin-top:16px;background:#ffffff18;border:1px solid #ffffff35;border-radius:15px;padding:12px 14px;line-height:2;font-size:12px}.hero{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:18px}.hero h2{margin:0 0 7px;font-size:23px}.hero p{margin:0;color:#dbeafe;font-size:12px;line-height:2}.hero span{font-size:52px;background:#ffffff18;border-radius:22px;padding:8px 16px}main{max-width:1100px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat,.card{background:white;border-radius:16px;padding:14px;box-shadow:0 5px 22px #1725540b;border:1px solid #edf1f8}.stat b{display:block;color:#172554;font-size:19px}.stat small{color:#64748b;font-size:11px}nav{display:flex;gap:7px;overflow:auto;padding:14px 0 6px}nav button,.btn{border:0;border-radius:11px;padding:10px 13px;font:700 12px Vazirmatn;cursor:pointer;white-space:nowrap}nav button{background:#e5eaf5;color:#334155}nav button.active,.btn{background:#2563eb;color:white}.panel{display:none}.panel.active{display:block}.heading{font-size:18px;margin:18px 0 12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.tile{background:white;border:1px solid #edf1f8;border-radius:16px;padding:15px;cursor:pointer}.tile b{display:block;margin:7px 0}.tile small{color:#64748b;line-height:1.9}.ico{font-size:23px}.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.chapter{background:white;border:1px solid #e1e8f3;border-radius:13px;padding:12px;text-align:right;font:inherit;cursor:pointer}.chapter.active{border:2px solid #2563eb;background:#eff6ff}.chapter b{font-size:12px;display:block}.chapter small{font-size:10px;color:#64748b}.lesson{margin-top:12px;line-height:2.1;font-size:13px}.lesson h3{margin:0 0 7px}.lesson .formula{background:#eff6ff;border-right:4px solid #2563eb;border-radius:10px;padding:10px;color:#1d4ed8;font-weight:800}.lesson ul{padding-right:20px}.lesson .lesson-block{background:#f8fafc;border:1px solid #e5eaf2;border-radius:13px;padding:12px;margin:10px 0}.lesson .visual{display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#eff6ff,#f8fafc);border-radius:14px;padding:12px;margin:12px 0;min-height:145px}.lesson .visual svg{max-width:100%;height:auto}.lesson .practice{border-right:4px solid #0d9488;background:#f0fdfa;padding:12px;border-radius:12px;margin:10px 0}.chapter .chapter-icon{font-size:25px;display:block;margin-bottom:5px}.chapter{min-height:104px;min-width:0;overflow-wrap:anywhere}.quiz-meta{font-size:11px;color:#64748b;margin-top:8px}.lesson details{background:#f8fafc;border:1px solid #e5eaf2;border-radius:12px;padding:10px;margin:9px 0}.lesson summary{cursor:pointer;font-weight:800}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}input,textarea,select{width:100%;padding:11px;border:1px solid #dbe3ef;border-radius:11px;font:13px Vazirmatn;background:white}label{font-size:12px;font-weight:700;display:block;margin:9px 0 5px}.btn{margin-top:9px}.btn.gray{background:#e7edf8;color:#1e3a8a}.qitem{border-bottom:1px solid #edf1f7;padding:12px 0}.qitem:last-child{border:0}.qitem p{font-weight:700;font-size:13px}.qitem label{display:flex;gap:7px;align-items:center;font-weight:400}.qitem input{width:auto}.result{padding:10px;border-radius:10px;background:#f1f5f9;font-size:12px;margin-top:10px}.chat{height:240px;overflow:auto;background:#f8fafc;border-radius:12px;padding:10px;border:1px solid #e6ebf4}.msg{padding:9px 11px;border-radius:12px;margin:7px 0;max-width:92%;font-size:12px;line-height:2}.bot{background:#e0e7ff;margin-left:auto}.user{background:#dcfce7;margin-right:auto}
+.chat{height:340px;min-height:260px;background:#fff;padding:14px;border-radius:18px}
+.msg{white-space:pre-wrap;font-size:13px;padding:11px 14px;max-width:90%;border-radius:16px}
+.bot{background:#f1f5f9;margin-left:auto;border-top-right-radius:5px}
+.user{background:#ede9fe;margin-right:auto;border-top-left-radius:5px}
+.ai-composer{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
+.ai-composer textarea{flex:1;min-height:52px;max-height:140px;border-radius:18px;resize:vertical}
+.ai-action-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.ai-action{border:1px solid #e2e8f0;background:#fff;color:#334155;border-radius:999px;padding:9px 12px;font:700 11px Vazirmatn;cursor:pointer}
+.ai-action.primary{background:#4f35d5;color:#fff;border-color:#4f35d5}
+.ai-action:disabled{opacity:.5;cursor:not-allowed}
+.ai-attach-preview{display:none;margin-top:8px;padding:9px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;font-size:11px;line-height:1.8}
+.ai-attach-preview img{max-width:100%;max-height:130px;border-radius:8px;display:block;margin-top:6px}
+.ai-status{margin-top:10px}
+footer{text-align:center;color:#64748b;font-size:10px;padding:22px;line-height:2}@media(max-width:700px){.grid,.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h2{font-size:19px}.row{grid-template-columns:1fr}}@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}}
+.hidden{display:none!important}
+/* صفحه معرفی پیش از ورود */
+#introScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 15% 15%,#38bdf8 0,#1d4ed8 32%,#172554 78%);color:#fff}
+.intro-card{width:min(560px,100%);text-align:center;border:1px solid #ffffff45;background:#ffffff16;backdrop-filter:blur(12px);border-radius:28px;padding:28px 22px;box-shadow:0 24px 70px #02061755}
+.intro-logo{width:104px;height:104px;object-fit:cover;border-radius:26px;border:3px solid #ffffffaa;box-shadow:0 12px 30px #02061755}
+.intro-card h1{font-size:30px;margin:14px 0 5px}.intro-card .intro-sub{color:#dbeafe;font-size:13px;margin-bottom:20px}
+.intro-info{background:#ffffff18;border:1px solid #ffffff35;border-radius:17px;padding:15px;line-height:2.2;font-size:13px;text-align:right}
+.intro-enter{width:100%;margin-top:19px;border:0;border-radius:14px;padding:14px;background:#fbbf24;color:#172554;font:900 15px Vazirmatn;cursor:pointer}
+.intro-foot{font-size:10px;color:#dbeafe;margin-top:13px}
+
+.tool-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.tool-choice{border:1px solid #dbe5f3;background:#fff;border-radius:13px;padding:12px 8px;text-align:center;cursor:pointer;font:700 12px Vazirmatn;color:#1e3a8a;min-height:76px}
+.tool-choice span{display:block;font-size:23px;margin-bottom:4px}
+.tool-choice.active{background:#eff6ff;border:2px solid #2563eb}
+#toolWorkspace{margin-top:12px}
+.tool-detail{display:none;margin-top:12px}.tool-detail.active{display:block}.tool-back{margin:0 0 12px}
+.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.calc-result{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:12px;border-radius:12px;margin-top:12px;line-height:2;font-weight:700}
+.anim-btn{background:#7c3aed!important}
+.animation-box{background:linear-gradient(135deg,#f5f3ff,#eff6ff);border:1px solid #ddd6fe;border-radius:15px;padding:14px;margin:12px 0}
+.anim-stage{height:115px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#fff;border-radius:12px;margin:10px 0}
+.anim-ball{width:32px;height:32px;border-radius:50%;background:#0d9488;animation:travel 3s ease-in-out infinite alternate}
+.anim-square{width:65px;height:65px;border:4px solid #2563eb;background:#bfdbfe;animation:turn 4s linear infinite}
+.anim-triangle{width:0;height:0;border-left:43px solid transparent;border-right:43px solid transparent;border-bottom:76px solid #8b5cf6;animation:pulse 2s ease-in-out infinite alternate}
+.anim-circle{width:74px;height:74px;border:5px solid #2563eb;border-radius:50%;animation:pulse 2s ease-in-out infinite alternate}
+.anim-line{width:75%;height:4px;background:#64748b;position:relative}
+.anim-line:after{content:'';position:absolute;left:0;top:-7px;width:18px;height:18px;border-radius:50%;background:#f59e0b;animation:travel 2.5s ease-in-out infinite alternate}
+@keyframes travel{from{transform:translateX(-95px)}to{transform:translateX(95px)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes pulse{from{transform:scale(.75);opacity:.65}to{transform:scale(1.12);opacity:1}}
+.lesson-more{background:#fff;border:1px solid #e5eaf2;border-radius:13px;padding:12px;margin:10px 0}
+.lesson-more h4{margin:0 0 7px;color:#1e40af}
+@media(max-width:760px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:420px){.chapters{grid-template-columns:1fr}.chapter{padding:14px}.chapter b{font-size:13px}}\n@media(max-width:600px){.tool-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-grid{grid-template-columns:1fr}}
+
+</style>
+</head><body>
+<div id="introScreen" role="dialog" aria-label="معرفی سازنده برنامه"><div class="intro-card"><img class="intro-logo" src="icon.png" alt="نشان GeoMaster"><h1>GeoMaster</h1><div class="intro-sub">سامانه آموزش و تمرین هوشمند ریاضی هشتم</div><div class="intro-info"><b>تهیه‌کننده: صفورا عگیری</b><br>دانش‌آموز پایه هشتم<br>دبیرستان شاهد آل‌عبا سوسنگرد<br>استاد راهنما: خانم داغری، دبیر ریاضی<br>محور: ریاضی و فناوری اطلاعات<br>جشنواره خوارزمی · سال تحصیلی ۱۴۰۵–۱۴۰۶</div><button class="intro-enter" onclick="enterApp()">ورود به اپلیکیشن ←</button><div class="intro-foot">با آرزوی یادگیری شیرین و موفقیت</div></div></div>
+
+<header><div class="brand"><div class="logo"><img src="icon.png" alt="GeoMaster"></div><div><h1>GeoMaster</h1><div class="sub">سامانه آموزش و تمرین هوشمند ریاضی هشتم</div></div></div>
+
+<div class="hero"><div><h2>یادگیری ریاضی، گام‌به‌گام و جذاب</h2><p>آموزش مفهومی هر ۹ فصل، تمرین و آزمون فصل‌به‌فصل، ابزار محاسباتی و دستیار آموزشی.</p></div><span>∑</span></div></header>
+<main><div class="stats"><div class="stat"><b>۹ فصل</b><small>پوشش کتاب ریاضی هشتم</small></div><div class="stat"><b id="score">۰</b><small>امتیاز پاسخ‌های درست</small></div><div class="stat"><b id="progress">۰ از ۹</b><small>فصل‌های تمرین‌شده</small></div></div>
+<nav><button class="active" data-tab="home">خانه</button><button data-tab="course">آموزش فصل‌ها</button><button data-tab="quiz">تمرین و آزمون</button><button data-tab="tools">ابزارها</button><button data-tab="ai">دستیار هوشمند</button><button data-tab="about">درباره پروژه</button></nav>
+<section id="home" class="panel active"><h2 class="heading">به GeoMaster خوش آمدی!</h2><div class="grid">
+<div class="tile" onclick="go('course')"><div class="ico">📚</div><b>آموزش ۹ فصل</b><small>درسنامه، مثال و نکته‌های کلیدی برای تمام فصل‌ها</small></div>
+<div class="tile" onclick="go('quiz')"><div class="ico">📝</div><b>آزمون فصل‌به‌فصل</b><small>سؤال‌های چهارگزینه‌ای برای هر ۹ فصل با پاسخ‌نامه</small></div>
+<div class="tile" onclick="go('ai')"><div class="ico">🤖</div><b>دستیار ریاضی</b><small>پاسخ‌گویی آفلاین به مسائل و مفاهیم ریاضی هشتم</small></div>
+<div class="tile" onclick="go('tools')"><div class="ico">🧮</div><b>ابزار محاسباتی</b><small>ابزارهای سریع کسر، جبر، هندسه، آمار و احتمال</small></div>
+</div><div class="card" style="margin-top:12px"><b>شروع پیشنهادی</b><p class="lesson">یک فصل را از بخش آموزش انتخاب کن، درسنامه و مثال را بخوان و سپس آزمون همان فصل را انجام بده.</p><button class="btn" onclick="go('course')">شروع آموزش</button></div></section>
+<section id="course" class="panel"><div id="chapterPicker"><h2 class="heading">درسنامه کامل فصل‌ها</h2><p class="muted">برای ورود به محتوای هر فصل، کارت آن را انتخاب کن.</p><div class="chapters" id="chapters"></div></div><div id="chapterDetail" class="hidden"><button class="btn gray" onclick="backToChapters()">← بازگشت به فهرست فصل‌ها</button><div class="card lesson" id="lesson"></div></div></section>
+<section id="quiz" class="panel"><h2 class="heading">تمرین و آزمون همه فصل‌ها</h2><div class="card"><label>انتخاب فصل</label><select id="quizChapter" onchange="renderQuiz()"></select><div id="quizQuestions"></div><button class="btn" onclick="gradeQuiz()">تصحیح آزمون</button><div id="quizResult" class="result">پس از پاسخ به سؤال‌ها، دکمه تصحیح را بزن.</div></div></section>
+<section id="tools" class="panel">
+<h2 class="heading">🧮 ابزارهای محاسباتی ریاضی هشتم</h2><p class="muted">موضوع موردنظر را انتخاب کن؛ ابزار همان لحظه باز می‌شود.</p>
+<div class="tool-menu" id="toolMenu">
+<button class="tool-choice active" onclick="selectTool('fraction',this)"><span>½</span>کسرها</button>
+<button class="tool-choice" onclick="selectTool('prime',this)"><span>🔢</span>عددهای اول و تجزیه</button>
+<button class="tool-choice" onclick="selectTool('polygon',this)"><span>🔷</span>زاویه چندضلعی</button>
+<button class="tool-choice" onclick="selectTool('algebra',this)"><span>🧩</span>معادله و جبر</button>
+<button class="tool-choice" onclick="selectTool('vector',this)"><span>🧭</span>بردار و مختصات</button>
+<button class="tool-choice" onclick="selectTool('pyth',this)"><span>📐</span>فیثاغورس</button>
+<button class="tool-choice" onclick="selectTool('power',this)"><span>ⁿ√</span>توان و جذر</button>
+<button class="tool-choice" onclick="selectTool('stats',this)"><span>📊</span>آمار و میانگین</button>
+<button class="tool-choice" onclick="selectTool('prob',this)"><span>🎲</span>احتمال</button>
+<button class="tool-choice" onclick="selectTool('circle',this)"><span>⭕</span>دایره</button>
+<button class="tool-choice" onclick="selectTool('shapes',this)"><span>📏</span>مساحت و محیط شکل‌ها</button>
+</div><div class="tool-detail" id="toolDetail"><button class="btn gray tool-back" onclick="backToTools()">← بازگشت به فهرست ابزارها</button><div class="card" id="toolWorkspace"></div></div>
+<div class="card" id="toolGuide" style="margin-top:12px"><b>راهنمای استفاده</b><p class="lesson">یکی از ابزارها را انتخاب کن. صفحه اختصاصی آن ابزار باز می‌شود؛ پس از محاسبه نیز نتیجه در همان صفحه نمایش داده می‌شود.</p></div></section>
+<section id="ai" class="panel"><h2 class="heading">دستیار هوشمند صفورا</h2><div class="card">
+<div class="chat" id="chat"><div class="msg bot">سلام عزیزم 👋 من دستیار ریاضی صفورا هستم. سؤال ریاضی‌ات را بنویس یا با میکروفون بگو تا در موضوعات پشتیبانی‌شده مرحله‌به‌مرحله کمکت کنم.</div></div>
+<div class="ai-attach-preview" id="attachPreview"></div>
+<div class="ai-composer"><textarea id="question" placeholder="سوالی بپرسید..." rows="2"></textarea><button class="ai-action primary" id="askButton" onclick="ask()">ارسال</button></div>
+<div class="ai-action-row">
+<button class="ai-action primary" onclick="startVoiceInput()">🎙️ ورودی صوتی</button>
+<button class="ai-action" onclick="speakLastAnswer()">🔊 پخش پاسخ</button>
+<button class="ai-action" onclick="document.getElementById('fileAttach').click()">📎 پیوست فایل/تصویر</button>
+<button class="ai-action" onclick="showImageGenerationInfo()">✨ ساخت تصویر</button>
+<button class="ai-action" onclick="document.getElementById('question').value='عدد اول چیست؟ با چند مثال توضیح بده.'">نمونه سؤال</button>
+</div>
+<input id="fileAttach" type="file" accept="image/*,.txt,.md,.csv,.json" multiple style="display:none" onchange="handleAssistantFiles(this.files)">
+<div class="result ai-status" id="aiStatus">دستیار ریاضی آفلاین آماده است؛ ورودی صوتی و خواندن پاسخ به پشتیبانی مرورگر/گوشی وابسته است.</div>
+<small style="display:block;color:#64748b;line-height:2;margin-top:8px">این نسخه آفلاین است. فایل‌های متنی پیوست‌شده برای طرح سؤال قابل استفاده‌اند؛ تصویر فقط پیوست و نمایش داده می‌شود و در این نسخه تحلیل تصویری ندارد. ساخت تصویر و گفت‌وگوی صوتی زنده به سرویس هوش مصنوعی آنلاین نیاز دارند و هنوز فعال نیستند.</small>
+</div></section>
+<section id="about" class="panel"><h2 class="heading">شناسنامه اثر</h2><div class="card lesson"><h3>GeoMaster – سامانه آموزش هوشمند ریاضی هشتم</h3><b>تهیه‌کننده:</b> صفورا عگیری<br><b>پایه تحصیلی:</b> هشتم<br><b>مدرسه:</b> دبیرستان شاهد آل‌عبا سوسنگرد<br><b>استاد راهنما:</b> خانم داغری، دبیر ریاضی<br><b>محور:</b> ریاضی و فناوری اطلاعات<br><b>جشنواره:</b> خوارزمی<br><b>سال تحصیلی:</b> ۱۴۰۵–۱۴۰۶<hr><b>هدف:</b> فراهم‌کردن محیطی یکپارچه برای یادگیری مفهومی ریاضی، تمرین، خودارزیابی و استفاده از ابزارهای محاسباتی.</div></section>
+</main><footer>GeoMaster · نمونه اصلاح‌شده<br>درسنامه‌ها خلاصه و آموزشی‌اند؛ برای تطبیق نهایی، بازبینی دبیر ریاضی توصیه می‌شود.</footer>
+<script>
+const chapters=[
+{name:"عددهای صحیح و گویا",lessons:["یادآوری عددهای صحیح","عددهای گویا و نمایش آن‌ها","جمع و تفریق عددهای گویا","ضرب و تقسیم عددهای گویا"],body:"عدد گویا عددی است که بتوان آن را به صورت a/b نوشت؛ در این کسر a و b عدد صحیح و b ناصفر است. هر عدد صحیح نیز گویاست، زیرا می‌توان آن را با مخرج ۱ نوشت.",formula:"برای جمع و تفریق کسرها، ابتدا مخرج مشترک می‌گیریم؛ سپس صورت‌ها را جمع یا تفریق می‌کنیم.",example:"مثال: ۱/۲ + ۱/۳ = ۳/۶ + ۲/۶ = ۵/۶.",qs:[["کدام عدد گویاست؟",["√۲","۳/۵","π","√۳"],1,"هر کسری با صورت و مخرج صحیح و مخرج ناصفر عدد گویاست."],["حاصل ۱/۴ + ۱/۲ کدام است؟",["۱/۶","۲/۶","۳/۴","۱/۸"],2,"۱/۲ را به ۲/۴ تبدیل می‌کنیم؛ پس جواب ۳/۴ است."],["حاصل (−۲)×۳ کدام است؟",["۶","−۶","−۵","۵"],1,"حاصل‌ضرب عدد منفی در مثبت، منفی است."]],
+name2:""},
+{name:"عددهای اول",lessons:["عدد اول و مرکب","تشخیص عددهای اول","تجزیه به عامل‌های اول"],body:"عدد اول عدد طبیعی بزرگ‌تر از ۱ است که دقیقاً دو شمارنده مثبت دارد: ۱ و خودش. عدد ۱ نه اول است و نه مرکب. عدد مرکب بیش از دو شمارنده دارد.",formula:"برای آزمون اول بودن n، کافی است بخش‌پذیری آن را بر عددهای اول تا ریشه دوم n بررسی کنیم.",example:"۲، ۳، ۵ و ۷ اول‌اند؛ ۹ مرکب است، چون بر ۳ بخش‌پذیر است.",qs:[["کدام عدد اول است؟",["۱","۹","۱۳","۲۱"],2,"۱۳ فقط بر ۱ و ۱۳ بخش‌پذیر است."],["عدد ۱ چه وضعیتی دارد؟",["اول","مرکب","نه اول و نه مرکب","زوج اول"],2,"عدد ۱ فقط یک شمارنده مثبت دارد."],["تجزیه ۱۲ به عوامل اول کدام است؟",["۲×۶","۲×۲×۳","۳×۴","۱×۱۲"],1,"۱۲=۲×۲×۳ و همه عوامل اول‌اند."]]},
+{name:"چندضلعی‌ها",lessons:["چندضلعی و اجزای آن","زاویه‌های داخلی و خارجی","چهارضلعی‌ها و ویژگی‌ها","توازی و تعامد"],body:"چندضلعی شکل بسته‌ای است که از پاره‌خط‌ها ساخته می‌شود. تعداد ضلع‌ها، نام چندضلعی را مشخص می‌کند. چهارضلعی‌ها چهار ضلع و چهار زاویه دارند.",formula:"مجموع زاویه‌های داخلی n ضلعی برابر (n−۲)×۱۸۰ درجه است.",example:"مجموع زاویه‌های داخلی پنج‌ضلعی: (۵−۲)×۱۸۰=۵۴۰ درجه.",qs:[["مجموع زاویه‌های داخلی چهارضلعی چند درجه است؟",["۱۸۰","۲۷۰","۳۶۰","۵۴۰"],2,"(۴−۲)×۱۸۰=۳۶۰ درجه."],["هر زاویه خارجی چندضلعی منتظم ۶ ضلعی چند درجه است؟",["۳۰","۴۵","۶۰","۹۰"],2,"۳۶۰÷۶=۶۰ درجه."],["مجموع زاویه‌های داخلی پنج‌ضلعی؟",["۳۶۰","۴۵۰","۵۴۰","۷۲۰"],2,"(۵−۲)×۱۸۰=۵۴۰ درجه."]]},
+{name:"جبر و معادله",lessons:["عبارت جبری و جمله‌های متشابه","ساده‌کردن عبارت جبری","تجزیه عبارت‌ها","حل معادله"],body:"در عبارت جبری، عددها و متغیرها با عملیات ریاضی ترکیب می‌شوند. جمله‌های متشابه بخش حرفی یکسان دارند و می‌توان ضرایب آن‌ها را جمع یا تفریق کرد.",formula:"اگر x+۵=۱۲ باشد، با کم‌کردن ۵ از دو طرف، x=۷ به دست می‌آید.",example:"۳x+۲x−۴ = ۵x−۴؛ زیرا ۳x و ۲x متشابه‌اند.",qs:[["ساده‌شده ۳x+۲x کدام است؟",["۵","۵x","۶x","x⁵"],1,"ضرایب ۳ و ۲ جمع می‌شوند؛ نتیجه ۵x است."],["اگر x+۴=۹ باشد، x چند است؟",["۳","۴","۵","۱۳"],2,"از دو طرف ۴ کم می‌کنیم؛ x=۵."],["ضریب x در ۷x−۲ چیست؟",["۲","۵","۷","−۲"],2,"ضریب متغیر x عدد ۷ است."]]},
+{name:"بردار و مختصات",lessons:["محورهای مختصات","مختصات نقطه","بردار و نمایش آن","جمع بردارها"],body:"صفحه مختصات از دو محور عمود بر هم تشکیل شده است: محور افقی x و محور عمودی y. هر نقطه با یک زوج مرتب (x,y) مشخص می‌شود.",formula:"در جمع بردارهای مختصاتی، مؤلفه‌های اول با هم و مؤلفه‌های دوم با هم جمع می‌شوند.",example:"اگر A=(۲,۳) و B=(۱,−۱) باشند، جمع مؤلفه‌ای آن‌ها (۳,۲) است.",qs:[["نقطه (۴،۲) چه مؤلفه‌ای روی محور x دارد؟",["۲","۴","۶","−۴"],1,"عدد اول زوج مرتب، مؤلفه x است."],["حاصل جمع (۲،۱)+(۳،۴) چیست؟",["(۵،۵)","(۶،۴)","(۱،۳)","(۵،۴)"],0,"۲+۳=۵ و ۱+۴=۵."],["محورهای مختصات چند درجه زاویه می‌سازند؟",["۴۵","۶۰","۹۰","۱۸۰"],2,"دو محور بر هم عمودند."]]},
+{name:"مثلث",lessons:["رابطه فیثاغورس","هم‌نهشتی مثلث‌ها","حالت‌های هم‌نهشتی","مثلث قائم‌الزاویه"],body:"مثلث سه ضلع و سه زاویه دارد. در مثلث قائم‌الزاویه، ضلع روبه‌روی زاویه ۹۰ درجه وتر نام دارد و از دو ضلع دیگر بلندتر است.",formula:"قضیه فیثاغورس: c²=a²+b²؛ c وتر و a و b ضلع‌های قائم‌اند.",example:"اگر ضلع‌های قائم ۳ و ۴ باشند، وتر برابر √(۹+۱۶)=۵ است.",qs:[["وتر مثلث قائم با ضلع‌های ۳ و ۴ کدام است؟",["۵","۶","۷","۲۵"],0,"۳²+۴²=۹+۱۶=۲۵ و ریشه ۲۵ برابر ۵ است."],["مجموع زاویه‌های داخلی مثلث؟",["۹۰","۱۸۰","۲۷۰","۳۶۰"],1,"مجموع زاویه‌های هر مثلث ۱۸۰ درجه است."],["بزرگ‌ترین ضلع مثلث قائم کدام است؟",["ضلع مجاور","ارتفاع","وتر","قاعده"],2,"وتر روبه‌روی زاویه قائمه قرار دارد."]]},
+{name:"توان و جذر",lessons:["مفهوم توان","ضرب و تقسیم توان‌ها","جذر و جذر تقریبی","عبارت‌های رادیکالی"],body:"توان راهی کوتاه برای نمایش ضرب تکراری یک عدد در خودش است. در aⁿ، عدد a پایه و n توان نام دارد. جذر دوم عدد نامنفی، عددی است که مربع آن برابر عدد داده‌شده باشد.",formula:"aᵐ×aⁿ=aᵐ⁺ⁿ و √(a²)=|a|.",example:"۲³=۲×۲×۲=۸ و √۴۹=۷.",qs:[["۲ به توان ۳ چند است؟",["۶","۸","۹","۱۲"],1,"۲×۲×۲=۸."],["جذر ۸۱ کدام است؟",["۷","۸","۹","۱۰"],2,"۹×۹=۸۱."],["حاصل ۳²×۳ کدام است؟",["۳³","۳²","۳⁴","۹²"],0,"۳²×۳¹=۳³."]]},
+{name:"آمار و احتمال",lessons:["جمع‌آوری و دسته‌بندی داده‌ها","میانگین و نمودار","احتمال و شانس","حالت‌های ممکن"],body:"آمار به گردآوری، سازمان‌دهی و تحلیل داده‌ها می‌پردازد. احتمال، میزان امکان رخ‌دادن یک پیشامد را در شرایط مشخص بیان می‌کند.",formula:"میانگین = مجموع داده‌ها ÷ تعداد داده‌ها؛ احتمال در حالت‌های هم‌شانس = تعداد حالت مطلوب ÷ تعداد کل حالت‌ها.",example:"میانگین ۲، ۴ و ۶ برابر (۲+۴+۶)÷۳=۴ است.",qs:[["میانگین ۲، ۴ و ۶ چیست؟",["۳","۴","۵","۶"],1,"مجموع ۱۲ و تعداد ۳ است؛ ۱۲÷۳=۴."],["احتمال آمدن شیر در پرتاب سکه سالم؟",["۰","۱/۴","۱/۲","۱"],2,"دو حالت هم‌شانس داریم و یک حالت مطلوب است."],["اگر ۳ حالت مطلوب از ۱۰ حالت هم‌شانس باشد، احتمال؟",["۳/۱۰","۱۰/۳","۱/۳","۷/۱۰"],0,"احتمال برابر مطلوب تقسیم بر کل است."]]},
+{name:"دایره",lessons:["اجزای دایره و وتر","زاویه مرکزی و کمان","زاویه محاطی","ویژگی‌های دایره"],body:"دایره مجموعه نقاطی از صفحه است که فاصله آن‌ها از یک نقطه ثابت به نام مرکز برابر شعاع است. قطر پاره‌خطی است که از مرکز می‌گذرد و دو نقطه دایره را وصل می‌کند.",formula:"قطر = ۲×شعاع؛ زاویه محاطی روبه‌روی یک کمان، نصف زاویه مرکزی متناظر است.",example:"اگر شعاع ۵ سانتی‌متر باشد، قطر ۱۰ سانتی‌متر است.",qs:[["اگر شعاع دایره ۴ باشد، قطر چند است؟",["۲","۴","۸","۱۶"],2,"قطر دو برابر شعاع است."],["زاویه محاطی متناظر با زاویه مرکزی ۸۰ درجه؟",["۲۰","۴۰","۸۰","۱۶۰"],1,"زاویه محاطی نصف زاویه مرکزی است."],["کدام پاره‌خط از مرکز می‌گذرد و دو سرش روی دایره است؟",["شعاع","وتر دلخواه","قطر","مماس"],2,"قطر وتری است که از مرکز عبور می‌کند."]]}
+];
+const extraQs=[[["حاصل ۳/۴ − ۱/۴ چیست؟", ["۱/۲", "۲/۴", "۱", "۳/۸"], 0, "۳/۴−۱/۴=۲/۴=۱/۲."], ["کدام عدد از صفر کوچک‌تر است؟", ["۲/۳", "−۵", "۰", "۴"], 1, "عدد منفی روی محور اعداد در سمت چپ صفر قرار دارد."], ["حاصل (−۳)×(−۲) چیست؟", ["−۶", "۶", "−۵", "۵"], 1, "ضرب دو عدد منفی مثبت می‌شود."], ["کدام کسر با ۲/۳ برابر است؟", ["۳/۲", "۴/۶", "۲/۶", "۶/۴"], 1, "با ضرب صورت و مخرج ۲/۳ در ۲، کسر ۴/۶ به دست می‌آید."], ["حاصل ۱/۲ ÷ ۱/۴ چیست؟", ["۱/۸", "۱/۲", "۲", "۴"], 2, "تقسیم بر کسر یعنی ضرب در معکوس آن: ۱/۲×۴=۲."]], [["کدام عدد مرکب است؟", ["۲", "۳", "۱۱", "۱۵"], 3, "۱۵ بر ۳ و ۵ نیز بخش‌پذیر است."], ["کوچک‌ترین عدد اول کدام است؟", ["۰", "۱", "۲", "۳"], 2, "۲ کوچک‌ترین عدد اول و تنها عدد اول زوج است."], ["تجزیه اول ۱۸ کدام است؟", ["۲×۳×۳", "۲×۹", "۳×۶", "۱×۱۸"], 0, "۱۸=۲×۳×۳."], ["کدام عدد بر ۲ بخش‌پذیر است؟", ["۲۷", "۳۵", "۴۸", "۵۱"], 2, "عدد زوج بر ۲ بخش‌پذیر است."], ["چند شمارنده مثبت دارد عدد اول؟", ["۱", "۲", "۳", "بی‌نهایت"], 1, "تعریف عدد اول دقیقاً دو شمارنده مثبت دارد."]], [["مجموع زاویه‌های داخلی شش‌ضلعی؟", ["۵۴۰", "۶۰۰", "۷۲۰", "۹۰۰"], 2, "(۶−۲)×۱۸۰=۷۲۰."], ["هر زاویه داخلی مربع چند درجه است؟", ["۴۵", "۶۰", "۹۰", "۱۸۰"], 2, "چهار زاویه قائمه دارد."], ["چهارضلعی با ضلع‌های روبه‌رو موازی چیست؟", ["ذوزنقه", "متوازی‌الاضلاع", "مثلث", "پنج‌ضلعی"], 1, "در متوازی‌الاضلاع هر دو جفت ضلع روبه‌رو موازی‌اند."], ["مجموع زاویه‌های خارجی یک چندضلعی محدب؟", ["۱۸۰", "۲۷۰", "۳۶۰", "۵۴۰"], 2, "مجموع زاویه‌های خارجی برابر ۳۶۰ درجه است."], ["چندضلعی ۸ ضلعی چه نام دارد؟", ["شش‌ضلعی", "هفت‌ضلعی", "هشت‌ضلعی", "نه‌ضلعی"], 2, "هشت ضلع دارد."]], [["اگر ۲x=۱۴ باشد، x چند است؟", ["۵", "۶", "۷", "۸"], 2, "دو طرف را بر ۲ تقسیم می‌کنیم."], ["حاصل ۴a−a چیست؟", ["۳a", "۴a", "۵a", "۳"], 0, "۴a−a=۳a."], ["در عبارت ۵x+۳ عدد ثابت کدام است؟", ["۵", "x", "۳", "۸"], 2, "عدد بدون متغیر، جمله ثابت است."], ["اگر x−۳=۱۰ باشد، x چند است؟", ["۷", "۱۰", "۱۳", "۳۰"], 2, "به دو طرف ۳ اضافه می‌کنیم."], ["کدام دو جمله متشابه‌اند؟", ["۲x و ۳y", "۴a و −a", "x و x²", "۵ و ۵x"], 1, "بخش حرفی هر دو a است."]], [["نقطه (۰،۵) روی کدام محور است؟", ["x", "y", "هیچ‌کدام", "مبدأ"], 1, "وقتی x صفر باشد، نقطه روی محور y است."], ["مختصات مبدأ کدام است؟", ["(۱،۱)", "(۰،۰)", "(۰،۱)", "(۱،۰)"], 1, "محل برخورد دو محور مبدأ مختصات است."], ["حاصل (−۲،۳)+(۵،۱) چیست؟", ["(۳،۴)", "(۷،۲)", "(−۷،۴)", "(۳،۲)"], 0, "−۲+۵=۳ و ۳+۱=۴."], ["بردار جابه‌جایی به راست و بالا چه مؤلفه‌هایی دارد؟", ["هر دو منفی", "هر دو مثبت", "اول مثبت دوم منفی", "اول منفی دوم مثبت"], 1, "راست در جهت مثبت x و بالا در جهت مثبت y است."], ["فاصله نقطه‌ای با x=۳ از محور y چقدر است؟", ["۰", "۲", "۳", "۶"], 2, "فاصله از محور y برابر قدرمطلق مؤلفه x است."]], [["اگر ضلع‌های قائم ۶ و ۸ باشند، وتر؟", ["۹", "۱۰", "۱۲", "۱۴"], 1, "√(۳۶+۶۴)=√۱۰۰=۱۰."], ["مثلثی با سه ضلع برابر چه نام دارد؟", ["قائم", "متساوی‌الساقین", "متساوی‌الاضلاع", "مختلف‌الاضلاع"], 2, "هر سه ضلع آن برابرند."], ["در مثلث قائم، وتر روبه‌روی کدام زاویه است؟", ["۳۰", "۴۵", "۶۰", "۹۰"], 3, "وتر روبه‌روی زاویه قائمه است."], ["اگر وتر ۱۳ و یک ضلع قائم ۵ باشد، ضلع دیگر؟", ["۸", "۱۰", "۱۲", "۱۸"], 2, "√(۱۶۹−۲۵)=√۱۴۴=۱۲."], ["مجموع دو زاویه تند مثلث قائم چند درجه است؟", ["۴۵", "۹۰", "۱۸۰", "۲۷۰"], 1, "با توجه به مجموع ۱۸۰ و زاویه قائمه ۹۰، دو زاویه دیگر ۹۰ درجه‌اند."]], [["حاصل ۵² چیست؟", ["۱۰", "۱۵", "۲۰", "۲۵"], 3, "۵×۵=۲۵."], ["جذر ۶۴ چیست؟", ["۶", "۷", "۸", "۹"], 2, "۸×۸=۶۴."], ["حاصل ۲⁴ چیست؟", ["۸", "۱۲", "۱۶", "۳۲"], 2, "۲×۲×۲×۲=۱۶."], ["کدام عدد مربع کامل است؟", ["۲۰", "۲۵", "۳۰", "۴۰"], 1, "۲۵=۵²."], ["حاصل ۱۰³ چیست؟", ["۳۰", "۱۰۰", "۱۰۰۰", "۱۰۰۰۰"], 2, "۱۰×۱۰×۱۰=۱۰۰۰."]], [["میانه داده‌های ۲، ۵، ۷ چیست؟", ["۲", "۵", "۷", "۱۴"], 1, "عدد میانی پس از مرتب‌سازی ۵ است."], ["دامنه داده‌های ۳، ۸، ۱۰ چیست؟", ["۵", "۷", "۸", "۱۰"], 1, "دامنه=بزرگ‌ترین−کوچک‌ترین=۱۰−۳=۷."], ["احتمال رخدادی که حتماً رخ می‌دهد؟", ["۰", "۱/۲", "۱", "۲"], 2, "احتمال پیشامد قطعی برابر ۱ است."], ["در تاس سالم احتمال آمدن عدد زوج؟", ["۱/۶", "۱/۳", "۱/۲", "۲/۳"], 2, "سه عدد زوج از شش حالت: ۳/۶=۱/۲."], ["اگر ۵ داده مجموعاً ۴۰ باشند، میانگین؟", ["۵", "۸", "۱۰", "۲۰"], 1, "۴۰÷۵=۸."]], [["اگر قطر ۱۲ باشد، شعاع؟", ["۴", "۵", "۶", "۲۴"], 2, "شعاع نصف قطر است."], ["زاویه مرکزی یک نیم‌دایره چند درجه است؟", ["۹۰", "۱۸۰", "۲۷۰", "۳۶۰"], 1, "نیم‌دایره نصف یک دور کامل است."], ["زاویه محاطی روبه‌روی کمان ۱۰۰ درجه؟", ["۲۵", "۵۰", "۱۰۰", "۲۰۰"], 1, "زاویه محاطی نصف کمان متناظر است."], ["کدام وتر از مرکز می‌گذرد؟", ["شعاع", "قطر", "مماس", "کمان"], 1, "قطر، وتری است که از مرکز می‌گذرد."], ["اندازه یک دور کامل حول مرکز دایره؟", ["۹۰", "۱۸۰", "۲۷۰", "۳۶۰"], 3, "یک دور کامل ۳۶۰ درجه است."]]];
+let current=0,totalScore=0,done=new Set();
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function go(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+function init(){let c=document.getElementById('chapters'),s=document.getElementById('quizChapter');chapters.forEach((x,i)=>{let b=document.createElement('button');b.className='chapter';b.innerHTML=`<span class="chapter-icon">${chapterIcons[i]}</span><b>فصل ${fa(i+1)}: ${x.name}</b><small>${fa(x.lessons.length)} موضوع آموزشی · ${fa(x.qs.length+extraQs[i].length)} سؤال</small>`;b.onclick=()=>showLesson(i);c.appendChild(b);let o=document.createElement('option');o.value=i;o.textContent=`${chapterIcons[i]} فصل ${fa(i+1)}: ${x.name}`;s.appendChild(o)});document.getElementById('chapterPicker').style.display='block';document.getElementById('chapterDetail').classList.add('hidden');renderQuiz()}
+const chapterIcons=['🔢','🔍','🔷','🧩','🧭','📐','√','📊','⭕'];
+const practical=[
+'کاربرد روزمره: تغییر موجودی کیف پول، بدهی و طلب را با عددهای مثبت و منفی نمایش بده. برای مقایسه دو دما نیز از محور اعداد استفاده کن.',
+'کاربرد روزمره: برای چیدن کاشی‌ها یا بسته‌بندی وسایل، تعداد عامل‌های اول یک عدد کمک می‌کند اندازه گروه‌ها را پیدا کنی.',
+'کاربرد روزمره: در طراحی پنجره، تابلو یا کف‌پوش، شناخت زاویه‌ها و مجموع زاویه‌های چندضلعی باعث می‌شود قطعات بدون فاصله کنار هم قرار بگیرند.',
+'کاربرد روزمره: هزینه ثابت و هزینه هر کالا را با عبارت جبری مدل کن؛ مثلاً هزینه خرید x دفتر با قیمت ۲۰ هزار تومان، ۲۰۰۰۰x است.',
+'کاربرد روزمره: نقشه شهر یا بازی‌های رایانه‌ای از مختصات برای تعیین جایگاه استفاده می‌کنند. بردار جهت و مقدار جابه‌جایی را نشان می‌دهد.',
+'کاربرد روزمره: اندازه‌گیری ارتفاع یا فاصله غیرقابل‌دسترسی با مثلث قائم‌الزاویه و رابطه فیثاغورس امکان‌پذیر است.',
+'کاربرد روزمره: توان برای نمایش رشد سریع و جذر برای یافتن طول ضلع مربعی با مساحت معلوم به کار می‌رود.',
+'کاربرد روزمره: میانگین نمره‌ها، نمودار فروش و احتمال برد در یک بازی نمونه‌هایی از استفاده آمار و احتمال‌اند.',
+'کاربرد روزمره: چرخ، ساعت، بشقاب و مسیرهای دایره‌ای با شعاع، قطر، کمان و زاویه‌های دایره توصیف می‌شوند.'
+];
+function diagram(i){
+ const common='fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+ const shapes=[
+ `<line x1="35" y1="75" x2="310" y2="75" stroke="#64748b" stroke-width="3"/><circle cx="105" cy="75" r="6" fill="#2563eb"/><circle cx="245" cy="75" r="6" fill="#0d9488"/><text x="105" y="55" text-anchor="middle" font-size="16" fill="#1e3a8a">−۲</text><text x="245" y="55" text-anchor="middle" font-size="16" fill="#0f766e">۳</text><text x="175" y="110" text-anchor="middle" font-size="14" fill="#334155">محور اعداد</text>`,
+ `<circle cx="170" cy="70" r="48" ${common}/><path d="M122 70h96M170 22v96" stroke="#0d9488" stroke-width="3"/><text x="170" y="135" text-anchor="middle" font-size="14" fill="#334155">شمارنده‌های یک عدد</text>`,
+ `<polygon points="170,18 230,110 110,110" ${common}/><path d="M170 18v92" stroke="#0d9488" stroke-dasharray="5 4"/><text x="170" y="135" text-anchor="middle" font-size="14" fill="#334155">چندضلعی و زاویه‌ها</text>`,
+ `<rect x="80" y="30" width="180" height="75" rx="8" ${common}/><text x="170" y="76" text-anchor="middle" font-size="22" fill="#1e3a8a">۳x + ۲</text>`,
+ `<line x1="55" y1="105" x2="290" y2="105" stroke="#64748b" stroke-width="3"/><line x1="100" y1="130" x2="100" y2="18" stroke="#64748b" stroke-width="3"/><circle cx="220" cy="48" r="7" fill="#0d9488"/><text x="230" y="40" font-size="15" fill="#0f766e">(۳،۲)</text><text x="300" y="125" font-size="14" fill="#334155">x</text><text x="85" y="18" font-size="14" fill="#334155">y</text>`,
+ `<path d="M85 110V25H255Z" ${common}/><path d="M85 92h18v18" stroke="#0d9488" stroke-width="3" fill="none"/><text x="65" y="70" font-size="15" fill="#1e3a8a">a</text><text x="170" y="130" font-size="15" fill="#1e3a8a">b</text><text x="180" y="55" font-size="15" fill="#0f766e">c</text>`,
+ `<text x="170" y="75" text-anchor="middle" font-size="40" fill="#1d4ed8">aⁿ = a × a × ...</text><text x="170" y="112" text-anchor="middle" font-size="18" fill="#0f766e">√۴۹ = ۷</text>`,
+ `<rect x="75" y="28" width="190" height="80" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><path d="M90 90l35-30 30 18 35-40 55 52" fill="none" stroke="#0d9488" stroke-width="4"/><text x="170" y="130" text-anchor="middle" font-size="14" fill="#334155">نمایش داده‌ها</text>`,
+ `<circle cx="170" cy="68" r="48" ${common}/><circle cx="170" cy="68" r="4" fill="#0d9488"/><path d="M170 68L218 68M170 68L135 35" stroke="#0d9488" stroke-width="3"/><text x="194" y="58" font-size="14" fill="#0f766e">شعاع</text>`
+ ];
+ return `<div class="visual"><svg viewBox="0 0 340 150" width="340" role="img" aria-label="شکل آموزشی فصل">${shapes[i]}</svg></div>`;
+}
+const teachingNotes=[["نکته‌های پایه و روش حل", "در جمع و تفریق عددهای صحیح، ابتدا علامت‌ها را بررسی کن. اگر علامت‌ها یکسان‌اند قدرمطلق‌ها را جمع و همان علامت را نگه دار؛ اگر متفاوت‌اند قدرمطلق کوچک‌تر را از بزرگ‌تر کم کن و علامت عددی را بگذار که قدرمطلق بیشتری دارد. در کسرها برای جمع و تفریق مخرج مشترک بساز؛ در ضرب صورت‌ها و مخرج‌ها را در هم ضرب کن و در تقسیم، کسر دوم را معکوس کن."], ["تشخیص عدد اول", "برای بررسی اول بودن یک عدد طبیعی بزرگ‌تر از ۱، بخش‌پذیری آن را بر عددهای اول کوچک‌تر یا مساوی ریشه دوم آن بررسی کن. اگر هیچ‌کدام مقسوم‌علیه آن نبودند، عدد اول است. عدد ۱ نه اول است و نه مرکب. برای شمارش عددهای اول می‌توان از روش غربال استفاده کرد."], ["زاویه‌ها و ویژگی شکل‌ها", "در چندضلعی منتظم، همه ضلع‌ها و همه زاویه‌ها با هم برابرند. مجموع زاویه‌های خارجی (یک زاویه در هر رأس و حرکت در یک جهت) ۳۶۰ درجه است. مجموع زاویه‌های داخلی n ضلعی برابر (n−۲)×۱۸۰ درجه است. در چهارضلعی‌ها ویژگی ضلع‌های موازی، زاویه‌ها و قطرها را مقایسه کن."], ["از عبارت تا معادله", "برای ساده‌کردن عبارت جبری، جمله‌های متشابه را پیدا کن؛ جمله‌های متشابه قسمت حرفی و توان‌های یکسان دارند. برای مقداردهی، متغیر را با عدد داده‌شده جایگزین کن و تقدم عملیات را رعایت کن. برای تجزیه، عامل مشترک را بیرون بکش. در حل معادله هر عملی روی یک طرف انجام می‌دهی، باید روی طرف دیگر هم انجام شود."], ["جمع و ضرب عدد در بردار", "بردار علاوه بر اندازه، جهت هم دارد. در جمع بردارها می‌توان بردار دوم را از انتهای بردار اول رسم کرد؛ بردار حاصل از ابتدای اول تا انتهای دوم است. در نمایش مختصاتی، مؤلفه‌های هم‌نام را جداگانه جمع می‌کنیم. ضرب بردار در عدد، اندازه را به همان نسبت تغییر می‌دهد؛ عدد منفی جهت را برعکس می‌کند."], ["فیثاغورس و هم‌نهشتی", "رابطه فیثاغورس فقط در مثلث قائم‌الزاویه به کار می‌رود. وتر روبه‌روی زاویه ۹۰ درجه است. برای یافتن ضلع مجهول، از c²=a²+b² استفاده کن و در پایان ریشه دوم بگیر. دو مثلث هم‌نهشت، هم‌شکل و هم‌اندازه‌اند؛ ضلع‌ها و زاویه‌های متناظر آن‌ها برابر است."], ["قوانین توان و رادیکال", "در ضرب توان‌های با پایه برابر، توان‌ها جمع می‌شوند؛ در تقسیم توان‌های با پایه برابر و پایه ناصفر، توان‌ها از هم کم می‌شوند. توان صفر برای پایه ناصفر برابر ۱ است. جذر تقریبی را با یافتن دو مربع کامل متوالی که عدد زیر رادیکال بین آن‌هاست تخمین بزن."], ["داده‌ها، میانگین و شانس", "برای تحلیل داده‌ها ابتدا داده‌ها را مرتب یا دسته‌بندی کن. میانگین برابر مجموع داده‌ها تقسیم بر تعداد آن‌هاست. احتمال یک پیشامد در حالت‌های هم‌شانس، برابر تعداد حالت‌های مطلوب تقسیم بر تعداد کل حالت‌های ممکن است. احتمال بین صفر و یک قرار می‌گیرد. برای شمارش حالت‌ها، همه حالت‌های ممکن را منظم فهرست کن."], ["اجزای دایره و زاویه‌ها", "مرکز، شعاع، قطر، وتر، کمان و مماس از اجزای مهم دایره‌اند. قطر دو برابر شعاع است و بلندترین وتر دایره محسوب می‌شود. زاویه مرکزی رأسش در مرکز دایره است و اندازه آن با کمان روبه‌رو برابر است. زاویه محاطی رأسش روی محیط دایره قرار دارد و اندازه آن نصف کمان روبه‌رو است."]];
+function showLesson(i){
+ current=i;document.getElementById('chapterPicker').style.display='none';document.getElementById('chapterDetail').classList.remove('hidden');
+ let x=chapters[i],t=teachingNotes[i];
+ document.getElementById('lesson').innerHTML=`<h3>${chapterIcons[i]} فصل ${fa(i+1)}: ${x.name}</h3>
+ <div class="lesson-block"><b>۱) مفهوم اصلی فصل</b><p>${x.body}</p>${diagram(i)}<div class="formula">${x.formula}</div></div>
+ <div class="lesson-more"><h4>۲) آموزش مفهومی و نکته‌های کتاب</h4><p>${t[0]}</p><p>${t[1]}</p></div>
+ <div class="lesson-block"><b>۳) مثال حل‌شده، قدم‌به‌قدم</b><p>${x.example}</p><p><b>روش فکرکردن:</b> داده‌ها را جدا کن، مفهوم مرتبط را تشخیص بده، رابطه درست را انتخاب کن، مرحله‌به‌مرحله حساب کن و پاسخ را با صورت سؤال بسنج.</p></div>
+ <div class="practice"><b>۴) ریاضی در زندگی واقعی</b><p>${practical[i]}</p></div>
+ <div class="lesson-more"><h4>۵) اشتباه رایج و راه پیشگیری</h4><p>پیش از محاسبه، فرمول و شرط استفاده از آن را بررسی کن. علامت‌ها، واحدها، ترتیب عملیات و تطابق پاسخ با خواسته سؤال را دوباره کنترل کن.</p></div>
+ <div class="animation-box"><b>🎬 آموزش به‌صورت انیمیشن</b><p>برای دیدن نمایش متحرک مفهوم این فصل، دکمه زیر را بزن. هم‌زمان مراحل را بخوان و حرکت شکل را دنبال کن.</p><button class="btn anim-btn" onclick="toggleLessonAnimation(${i})">▶ نمایش آموزش متحرک</button><div id="lessonAnimation" class="hidden"></div></div>
+ <div class="lesson-block"><b>۶) تمرین برای سنجش یادگیری</b><p>${x.qs[0][0]}</p><p><b>راهنمای حل:</b> مفهوم اصلی را به یاد بیاور، داده‌ها را مشخص کن و راه‌حل خود را مرحله‌به‌مرحله بنویس. سپس آزمون کامل این فصل را انجام بده.</p></div>
+ <button class="btn" onclick="go('quiz');document.getElementById('quizChapter').value=${i};renderQuiz()">📝 آزمون این فصل</button>`;
+}
+function toggleLessonAnimation(i){
+ const box=document.getElementById('lessonAnimation');if(!box)return;
+ if(!box.classList.contains('hidden')){box.classList.add('hidden');return;}
+ const visual=(i===2||i===8)?'<div class="anim-circle"></div>':i===5?'<div class="anim-triangle"></div>':i===4?'<div class="anim-line"></div>':i===6?'<div class="anim-square"></div>':'<div class="anim-ball"></div>';
+ const steps=['روی محور اعداد حرکت کن؛ جهت حرکت و علامت عدد را بررسی کن.','عددهای مرکب با حذف مضرب‌ها کنار می‌روند و عددهای اول باقی می‌مانند.','چرخش و اندازه زاویه‌ها را در چندضلعی مشاهده کن.','جمله‌های متشابه کنار هم قرار می‌گیرند و معادله مرحله‌به‌مرحله حل می‌شود.','بردار را با اندازه و جهت دنبال کن؛ مؤلفه‌های هم‌جهت با هم جمع می‌شوند.','در مثلث قائم، مربع دو ضلع قائم با مربع وتر برابر است.','توان یعنی ضرب تکراری؛ جذر عددی را پیدا می‌کند که مربعش مقدار زیر رادیکال است.','داده‌ها مرتب می‌شوند و میانگین از تقسیم مجموع بر تعداد به دست می‌آید.','شعاع و قطر را از مرکز دایره دنبال کن و تفاوت زاویه مرکزی و محاطی را به خاطر بسپار.'];
+ box.innerHTML=`<div class="anim-stage">${visual}</div><p><b>مرحله آموزشی:</b> ${steps[i]}</p><p>نمایش را چند بار تماشا کن و سپس مثال حل‌شده را خودت انجام بده.</p>`;box.classList.remove('hidden');
+}
+function backToChapters(){document.getElementById('chapterDetail').classList.add('hidden');document.getElementById('chapterPicker').style.display='block';window.scrollTo(0,0)}
+function renderQuiz(){let i=Number(document.getElementById('quizChapter').value||0),x=chapters[i],all=[...x.qs,...extraQs[i]],el=document.getElementById('quizQuestions');el.innerHTML=all.map((q,j)=>`<div class="qitem"><p>${fa(j+1)}. ${q[0]}</p>${q[1].map((v,k)=>`<label><input type="radio" name="q${j}" value="${k}">${String.fromCharCode(65+k)}) ${v}</label>`).join('')}</div>`).join('');document.getElementById('quizResult').textContent=`به ${fa(all.length)} سؤال پاسخ بده و آزمون را تصحیح کن.`}
+function gradeQuiz(){let i=Number(document.getElementById('quizChapter').value||0),x=chapters[i],all=[...x.qs,...extraQs[i]],correct=0,lines=[];all.forEach((q,j)=>{let v=document.querySelector(`input[name="q${j}"]:checked`),ok=v&&Number(v.value)===q[2];if(ok)correct++;lines.push(`${fa(j+1)}. ${ok?'درست':'نادرست'} — ${q[3]}`)});if(!done.has(i)){totalScore+=correct*10;done.add(i)}document.getElementById('score').textContent=fa(totalScore);document.getElementById('progress').textContent=`${fa(done.size)} از ۹`;document.getElementById('quizResult').innerHTML=`نتیجه: ${fa(correct)} از ${fa(all.length)} پاسخ درست<br>${lines.join('<br>')}`}
+function rectangle(){let l=+document.getElementById('l').value,w=+document.getElementById('w').value;document.getElementById('rect').textContent=l>0&&w>0?`مساحت: ${l*w} · محیط: ${2*(l+w)}`:'دو عدد مثبت وارد کنید.'}
+function pyth(){let a=+document.getElementById('a').value,b=+document.getElementById('b').value;document.getElementById('hyp').textContent=a>0&&b>0?`وتر = ${Math.sqrt(a*a+b*b).toFixed(3)}`:'دو عدد مثبت وارد کنید.'}
+
+const toolSpecs={
+ fraction:{title:'محاسبه چهار عمل اصلی کسرها',fields:[['n1','صورت کسر اول'],['d1','مخرج کسر اول'],['n2','صورت کسر دوم'],['d2','مخرج کسر دوم']],hint:'مخرج‌ها نباید صفر باشند.',ops:true},
+ prime:{title:'تشخیص اول بودن و تجزیه به عوامل اول',fields:[['num','عدد طبیعی']],hint:'عدد طبیعی بزرگ‌تر از ۱ وارد کن.'},
+ polygon:{title:'زاویه‌های چندضلعی منتظم',fields:[['sides','تعداد ضلع‌ها']],hint:'تعداد ضلع باید حداقل ۳ باشد.'},
+ algebra:{title:'حل معادله خطی ax + b = c',fields:[['aa','ضریب a'],['bb','عدد b'],['cc','عدد c']],hint:'معادله به شکل ax+b=c حل می‌شود.'},
+ vector:{title:'جمع دو بردار مختصاتی',fields:[['x1','x بردار اول'],['y1','y بردار اول'],['x2','x بردار دوم'],['y2','y بردار دوم']],hint:'مؤلفه‌های هم‌نام با هم جمع می‌شوند.'},
+ pyth:{title:'قضیه فیثاغورس',fields:[['pa','ضلع قائم اول'],['pb','ضلع قائم دوم']],hint:'طول دو ضلع قائم را وارد کن.'},
+ power:{title:'توان و جذر',fields:[['base','پایه'],['exp','توان صحیح'],['rad','عدد زیر رادیکال']],hint:'توان صحیح وارد کن؛ جذر حقیقی برای عدد نامنفی تعریف می‌شود.'},
+ stats:{title:'آمار: میانگین، میانه و دامنه تغییرات',fields:[['values','داده‌ها (با ویرگول جدا کن)']],hint:'مثلاً ۱۲، ۱۵، ۱۸، ۲۰ را وارد کن.'},
+ prob:{title:'احتمال یک پیشامد',fields:[['fav','تعداد حالت مطلوب'],['total','تعداد کل حالت‌ها']],hint:'حالت مطلوب نمی‌تواند از کل حالت‌ها بیشتر باشد.'},
+ circle:{title:'محیط و مساحت دایره',fields:[['radius','شعاع دایره']],hint:'شعاع مثبت وارد کن؛ π تقریباً ۳٫۱۴۱۵۹ است.'},
+ shapes:{title:'مساحت و محیط شکل‌ها',fields:[['shapeA','اندازه اول'],['shapeB','اندازه دوم']],hint:'نوع شکل را انتخاب کن و اندازه‌ها را وارد کن.',shape:true}
+};
+function selectTool(key,btn){
+ const spec=toolSpecs[key],w=document.getElementById('toolWorkspace');if(!spec)return;
+ document.querySelectorAll('.tool-choice').forEach(x=>x.classList.toggle('active',x===btn));
+ let fields=spec.fields.map(f=>`<div><label>${f[1]}</label><input id="calc_${f[0]}" type="${f[0]==='values'?'text':'number'}" step="any" placeholder="${f[0]==='values'?'مثلاً ۲، ۴، ۶':'عدد را وارد کن'}"></div>`).join('');
+ let extras=spec.ops?`<label>عملیات</label><select id="calc_op"><option value="+">جمع</option><option value="-">تفریق</option><option value="*">ضرب</option><option value="/">تقسیم</option></select>`:'';
+ if(spec.shape)extras=`<label>نوع شکل</label><select id="calc_shape"><option value="rect">مستطیل</option><option value="square">مربع</option><option value="triangle">مثلث (قاعده و ارتفاع)</option></select>`;
+ w.innerHTML=`<h3>${spec.title}</h3><p class="muted">${spec.hint}</p>${extras}<div class="calc-grid">${fields}</div><button class="btn" onclick="calculateTool('${key}')">محاسبه کن</button><div id="calcResult" class="calc-result">نتیجه محاسبه اینجا نمایش داده می‌شود.</div>`;
+ document.getElementById('toolMenu').style.display='none';document.getElementById('toolGuide').style.display='none';document.getElementById('toolDetail').classList.add('active');window.scrollTo({top:document.getElementById('tools').offsetTop,behavior:'smooth'});
+}
+function backToTools(){document.getElementById('toolDetail').classList.remove('active');document.getElementById('toolMenu').style.display='grid';document.getElementById('toolGuide').style.display='block';document.querySelectorAll('.tool-choice').forEach(x=>x.classList.remove('active'));document.getElementById('toolWorkspace').innerHTML='';}
+function val(id){return Number(document.getElementById('calc_'+id).value)}
+function calculateTool(key){
+ const out=document.getElementById('calcResult');let msg='';const n=k=>val(k),fmt=x=>Number.isInteger(x)?String(x):Number(x.toFixed(6)).toString();
+ if(key==='fraction'){
+  let a=n('n1'),b=n('d1'),c=n('n2'),d=n('d2'),op=document.getElementById('calc_op').value;
+  if(![a,b,c,d].every(Number.isFinite)||b===0||d===0)msg='صورت‌ها و مخرج‌های معتبر وارد کن؛ مخرج صفر مجاز نیست.';
+  else{let nn,dd;if(op==='+'){nn=a*d+c*b;dd=b*d;}else if(op==='-'){nn=a*d-c*b;dd=b*d;}else if(op==='*'){nn=a*c;dd=b*d;}else{nn=a*d;dd=b*c;}
+   if(dd===0)msg='تقسیم بر صفر تعریف نشده است.';else{let g=gcd(Math.abs(nn),Math.abs(dd));if(dd<0)g=-g;msg=`نتیجه: ${fa(nn/g)}/${fa(dd/g)} (تقریباً ${fa(fmt(nn/dd))})`;}}
+ }else if(key==='prime'){
+  let x=n('num');if(!Number.isInteger(x)||x<2||x>1000000000)msg='یک عدد صحیح بین ۲ و ۱٬۰۰۰٬۰۰۰٬۰۰۰ وارد کن.';
+  else{let m=x,fac=[];for(let p=2;p*p<=m;p++){while(m%p===0){fac.push(p);m/=p;}}if(m>1)fac.push(m);msg=`${x} ${fac.length===1?'عدد اول است':'عدد مرکب است'}؛ تجزیه: ${fac.join(' × ')}`;}
+ }else if(key==='polygon'){
+  let s=n('sides');if(!Number.isInteger(s)||s<3||s>100000)msg='تعداد ضلع صحیح و حداقل ۳ وارد کن.';
+  else msg=`مجموع زاویه‌های داخلی: ${fa((s-2)*180)}°<br>هر زاویه داخلی منتظم: ${fa(fmt((s-2)*180/s))}°<br>هر زاویه خارجی: ${fa(fmt(360/s))}°<br>مجموع زاویه‌های خارجی: ۳۶۰°`;
+ }else if(key==='algebra'){
+  let a=n('aa'),b=n('bb'),c=n('cc');if(![a,b,c].every(Number.isFinite))msg='همه مقدارها را وارد کن.';
+  else if(a===0)msg=b===c?'هر عددی جواب معادله است.':'این معادله جواب ندارد.';
+  else msg=`x = (${fmt(c)} − (${fmt(b)})) ÷ ${fmt(a)} = ${fa(fmt((c-b)/a))}`;
+ }else if(key==='vector'){
+  let x=n('x1')+n('x2'),y=n('y1')+n('y2');if(!Number.isFinite(x+y))msg='چهار مؤلفه را وارد کن.';else msg=`بردار حاصل: (${fa(fmt(x))} ، ${fa(fmt(y))})`;
+ }else if(key==='pyth'){
+  let a=n('pa'),b=n('pb');if(!(a>0&&b>0))msg='دو ضلع قائم مثبت وارد کن.';else msg=`وتر = √(${fmt(a)}² + ${fmt(b)}²) = ${fa(fmt(Math.hypot(a,b)))}`;
+ }else if(key==='power'){
+  let b=n('base'),e=n('exp'),r=n('rad');if(!Number.isInteger(e)||Math.abs(e)>100)msg='توان صحیح بین ۱۰۰- تا ۱۰۰ وارد کن.';
+  else msg=`${fmt(b)} به توان ${e} = ${fa(fmt(Math.pow(b,e)))}<br>${r>=0?`جذر ${fmt(r)} ≈ ${fa(fmt(Math.sqrt(r)))}`:'برای عدد منفی، جذر حقیقی تعریف نمی‌شود.'}`;
+ }else if(key==='stats'){
+  let raw=document.getElementById('calc_values').value,arr=raw.split(/[،,;؛\s]+/).filter(Boolean).map(Number);
+  if(arr.length<1||arr.some(x=>!Number.isFinite(x)))msg='چند عدد معتبر با ویرگول جدا کن.';
+  else{let sorted=[...arr].sort((a,b)=>a-b),mid=Math.floor(sorted.length/2),median=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;msg=`تعداد داده‌ها: ${fa(arr.length)}<br>مجموع: ${fa(fmt(arr.reduce((a,b)=>a+b,0)))}<br>میانگین: ${fa(fmt(arr.reduce((a,b)=>a+b,0)/arr.length))}<br>میانه: ${fa(fmt(median))}<br>دامنه تغییرات: ${fa(fmt(sorted.at(-1)-sorted[0]))}`;}
+ }else if(key==='prob'){
+  let f=n('fav'),t=n('total');if(!Number.isInteger(f)||!Number.isInteger(t)||t<=0||f<0||f>t)msg='تعداد کل باید مثبت و تعداد مطلوب بین صفر و کل باشد.';
+  else msg=`احتمال = ${f}/${t} = ${fa(fmt(f/t))} = ${fa(fmt(100*f/t))}٪`;
+ }else if(key==='circle'){
+  let r=n('radius');if(!(r>0))msg='شعاع مثبت وارد کن.';else msg=`محیط = ۲πr ≈ ${fa(fmt(2*Math.PI*r))}<br>مساحت = πr² ≈ ${fa(fmt(Math.PI*r*r))}`;
+ }else if(key==='shapes'){
+  let a=n('shapeA'),b=n('shapeB'),s=document.getElementById('calc_shape').value;if(!(a>0&&b>0))msg='اندازه‌های مثبت وارد کن.';
+  else if(s==='rect')msg=`مساحت مستطیل = ${fa(fmt(a*b))}<br>محیط مستطیل = ${fa(fmt(2*(a+b)))}`;
+  else if(s==='square')msg=`مساحت مربع = ${fa(fmt(a*a))}<br>محیط مربع = ${fa(fmt(4*a))}`;
+  else msg=`مساحت مثلث = ½ × قاعده × ارتفاع = ${fa(fmt(a*b/2))}<br>محیط با قاعده و ارتفاع به‌تنهایی قابل محاسبه نیست.`;
+ }
+ out.innerHTML=msg||'مقادیر را بررسی کن.';
+}
+function gcd(a,b){while(b){[a,b]=[b,a%b];}return a||1;}
+
+
+let aiHistory=[];
+function enterApp(){document.getElementById('introScreen').style.display='none';}
+function faDigits(s){return String(s).replace(/[۰-۹٠-٩]/g,ch=>'۰۱۲۳۴۵۶۷۸۹'[('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)>=0)?'۰۱۲۳۴۵۶۷۸۹'.indexOf(ch):'٠١٢٣٤٥٦٧٨٩'.indexOf(ch)]);}
+function normMath(s){
+ return faDigits(s).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+ .replace(/[−–]/g,'-').replace(/[×✕]/g,'*').replace(/[÷]/g,'/')
+ .replace(/[٫،]/g,'.').replace(/,/g,'.').replace(/ضربدر/g,'*').replace(/تقسیم بر/g,'/')
+ .replace(/به توان/g,'^').replace(/مربع/g,'^2').replace(/جذرِ?/g,'sqrt');
+}
+function pretty(n){if(!Number.isFinite(n))return 'تعریف‌نشده';let x=Math.abs(n)<1e-10?0:n;return String(Number(x.toFixed(8))).replace(/-/g,'−').replace(/\./g,'٫').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);}
+function tokenize(expr){
+ const s=expr.replace(/\s+/g,'');let a=[],i=0;
+ while(i<s.length){
+  let m=s.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)/);
+  if(m){a.push({t:'n',v:Number(m[0])});i+=m[0].length;continue;}
+  let c=s[i];if('+-*/^()'.includes(c)){a.push({t:c});i++;continue;}
+  if(c.toLowerCase()==='x'){a.push({t:'x'});i++;continue;}
+  throw Error('عبارت شامل نماد ناشناخته است.');
+ }
+ return a;
+}
+function evalExpr(expr,x=0){
+ expr=expr.replace(/(\d)(x)/gi,'$1*$2').replace(/(x)(\d)/gi,'$1*$2');
+ const t=tokenize(expr);let p=0;
+ function atom(){
+  let q=t[p++];
+  if(!q)throw Error('عبارت کامل نیست.');
+  if(q.t==='n')return q.v;
+  if(q.t==='x')return x;
+  if(q.t==='+')return atom();
+  if(q.t==='-')return -atom();
+  if(q.t==='('){let v=sum();if(!t[p]||t[p++].t!==')')throw Error('پرانتزها کامل نیستند.');return v;}
+  throw Error('عدد یا پرانتز مورد انتظار بود.');
+ }
+ function power(){let v=atom();if(t[p]&&t[p].t==='^'){p++;v=Math.pow(v,power());}return v;}
+ function product(){let v=power();while(t[p]&&(t[p].t==='*'||t[p].t==='/')){let op=t[p++].t,b=power();if(op==='/'&&b===0)throw Error('تقسیم بر صفر تعریف نشده است.');v=op==='*'?v*b:v/b;}return v;}
+ function sum(){let v=product();while(t[p]&&(t[p].t==='+'||t[p].t==='-')){let op=t[p++].t,b=product();v=op==='+'?v+b:v-b;}return v;}
+ let result=sum();if(p!==t.length)throw Error('ساختار عبارت را بررسی کن.');if(!Number.isFinite(result))throw Error('نتیجه در اعداد حقیقی تعریف نشده است.');return result;
+}
+function solveEquation(q){
+ let s=normMath(q).toLowerCase().replace(/×/g,'*').replace(/÷/g,'/');
+ let m=s.match(/([0-9x+\-*/^().\s]+)=([0-9x+\-*/^().\s]+)/);
+ if(!m||!m[0].includes('x'))return null;
+ try{
+  let l0=evalExpr(m[1],0),l1=evalExpr(m[1],1),r0=evalExpr(m[2],0),r1=evalExpr(m[2],1);
+  let a=(l1-l0)-(r1-r0),b=r0-l0;
+  if(Math.abs(a)<1e-10)return Math.abs(b)<1e-10?'معادله همواره درست است؛ هر عددی می‌تواند جواب باشد.':'این معادله جواب ندارد.';
+  let x=b/a;
+  return `حل معادله:\\n۱) مقدار ثابت و ضریب x را در دو طرف مشخص می‌کنیم.\\n۲) عبارت را به شکل ax = b درمی‌آوریم.\\n۳) x = b ÷ a\\nپاسخ: x = ${pretty(x)}\\nبرای بررسی، مقدار به‌دست‌آمده را در معادله قرار بده.`;
+ }catch(e){return null;}
+}
+const mathLessons=[
+ [/عدد اول|اعداد اول/,'عدد اول عدد طبیعی بزرگ‌تر از ۱ است که دقیقاً دو شمارندهٔ مثبت دارد: ۱ و خودش. مثال: ۲، ۳، ۵، ۷ و ۱۱ اول‌اند. عدد ۱ اول نیست؛ چون فقط یک شمارنده دارد.'],
+ [/عدد گویا|اعداد گویا/,'عدد گویا عددی است که بتوان آن را به صورت کسر a/b نوشت؛ به شرط آنکه a و b صحیح و b ناصفر باشد. مانند ۳/۴، ۵ و ۰٫۲۵.'],
+ [/عدد صحیح|اعداد صحیح/,'عددهای صحیح شامل عددهای منفی، صفر و عددهای مثبت بدون بخش اعشاری هستند؛ مانند ...، ۳−، ۲−، ۱−، ۰، ۱، ۲، ۳ و ... .'],
+ [/کسر|صورت و مخرج/,'در کسر، عدد بالا «صورت» و عدد پایین «مخرج» است. برای جمع و تفریق، ابتدا مخرج مشترک می‌گیریم؛ در ضرب صورت‌ها و مخرج‌ها را در هم ضرب می‌کنیم؛ در تقسیم، کسر دوم را معکوس و سپس ضرب می‌کنیم.'],
+ [/درصد/,'درصد یعنی «از هر ۱۰۰». برای محاسبهٔ p درصدِ یک عدد، عدد را در p ضرب و بر ۱۰۰ تقسیم می‌کنیم. مثال: ۲۰٪ از ۱۵۰ برابر ۳۰ است.'],
+ [/توان/,'توان راه کوتاه نوشتن ضرب تکراری است. در a به توان n، عدد a پایه و n توان است؛ مثلاً ۲ به توان ۳ یعنی ۲×۲×۲=۸.'],
+ [/جذر|ریشه دوم/,'جذر دومِ یک عدد نامنفی، عددی نامنفی است که اگر در خودش ضرب شود، عدد اولیه به دست آید. مثلاً √۲۵=۵ چون ۵×۵=۲۵.'],
+ [/فیثاغورس|وتر/,'در مثلث قائم‌الزاویه، مربع وتر برابر مجموع مربع‌های دو ضلع قائم است: c²=a²+b². برای نمونه اگر ضلع‌های قائم ۳ و ۴ باشند، وتر √(۹+۱۶)=۵ است.'],
+ [/میانگین/,'برای به‌دست‌آوردن میانگین، همهٔ داده‌ها را جمع می‌کنیم و بر تعداد داده‌ها تقسیم می‌کنیم.'],
+ [/میانه/,'برای یافتن میانه، داده‌ها را از کوچک به بزرگ مرتب می‌کنیم. اگر تعداد داده‌ها فرد باشد، عدد وسط میانه است؛ اگر زوج باشد، میانگین دو عدد وسط را می‌گیریم.'],
+ [/احتمال/,'احتمال یک پیشامد برابر است با تعداد حالت‌های مطلوب تقسیم بر تعداد کل حالت‌های هم‌شانس. مقدار احتمال بین صفر و یک است.'],
+ [/چندضلعی/,'چندضلعی شکل بسته‌ای است که از پاره‌خط‌ها ساخته شده است. مجموع زاویه‌های داخلی nضلعی برابر (n−۲)×۱۸۰ درجه است.'],
+ [/دایره/,'محیط دایره برابر ۲πr و مساحت آن برابر πr² است؛ r شعاع دایره و π تقریباً ۳٫۱۴ است.'],
+ [/بردار/,'بردار کمیتی جهت‌دار است و با اندازه و جهت شناخته می‌شود. در مختصات، برای جمع دو بردار، مؤلفه‌های x را با هم و مؤلفه‌های y را با هم جمع می‌کنیم.'],
+ [/معادله/,'برای حل معادله، باید با انجام عملیات یکسان روی دو طرف، مجهول را تنها کنیم. هر عملی که روی یک طرف انجام می‌دهیم باید روی طرف دیگر نیز انجام شود.']
+];
+function offlineMathAnswer(q){
+ const raw=faDigits(q).trim(),s=normMath(raw).toLowerCase();
+ if(!raw)return 'لطفاً سؤال ریاضی‌ات را بنویس.';
+ let eq=solveEquation(raw);if(eq)return eq;
+ // percentage questions, e.g. 20 درصد 150
+ let pm=s.match(/(-?\d+(?:\.\d+)?)\s*(?:درصد|٪|%)\s*(?:از)?\s*(-?\d+(?:\.\d+)?)/);
+ if(pm){let v=Number(pm[1])*Number(pm[2])/100;return `${pretty(Number(pm[1]))} درصدِ ${pretty(Number(pm[2]))}:\\n${pretty(Number(pm[2]))} × ${pretty(Number(pm[1]))} ÷ ۱۰۰ = ${pretty(v)}\\nپاسخ: ${pretty(v)}`;}
+ // direct numeric expression if it contains an operator and mostly math symbols
+ let cleaned=s.replace(/(?:حاصل|جواب|نتیجه|محاسبه|حساب کن|را حساب کن|چقدر می.?شود|برابر است با|لطفا|لطفاً|کن|است)/g,' ').trim();
+ let candidate=cleaned.match(/[0-9x+\-*/^().\s]+/);
+ if(candidate&&/[+\-*/^]/.test(candidate[0])&&candidate[0].replace(/[0-9x+\-*/^().\s]/g,'')==='' ){
+  try{let v=evalExpr(candidate[0]);return `محاسبه مرحله‌ای:\\nعبارت: ${candidate[0]}\\nبا رعایت تقدم عملیات (پرانتز، توان، ضرب و تقسیم، جمع و تفریق) محاسبه می‌کنیم.\\nپاسخ: ${pretty(v)}`;}catch(e){/* continue to concept help */}
+ }
+ for(const [re,answer] of mathLessons){if(re.test(raw))return answer;}
+ // simple square/cube roots and powers in natural language
+ let root=s.match(/(?:جذر|ریشه)\s*(?:عدد)?\s*(\d+(?:\.\d+)?)/);
+ if(root){let n=Number(root[1]);return n<0?'در مجموعه اعداد حقیقی، جذر عدد منفی تعریف نشده است.':`√${pretty(n)} ≈ ${pretty(Math.sqrt(n))}${Number.isInteger(Math.sqrt(n))?' (جذر دقیق است.)':' (مقدار تقریبی)'}`;}
+ let pow=s.match(/(\d+(?:\.\d+)?)\s*(?:به توان|\^)\s*(-?\d+)/);
+ if(pow){let a=Number(pow[1]),b=Number(pow[2]);return `${pretty(a)} به توان ${pretty(b)} = ${pretty(Math.pow(a,b))}`;}
+ if(/سلام|درود/.test(raw))return 'سلام عزیزم! 🌷 سؤال ریاضی‌ات را بپرس؛ مثلاً یک عبارت، کسر، درصد یا معادله بنویس تا مرحله‌به‌مرحله حل کنم.';
+ return 'من دستیار ریاضی آفلاین صفورا هستم. در این نسخه می‌توانم محاسبات عددی با +، −، ×، ÷ و توان، درصد، معادله‌های خطی ساده و مفاهیم اصلی ریاضی هشتم را توضیح بدهم.\\n\\nنمونه‌ها:\\n• ۱۲ + ۵ × ۳\\n• ۲/۳ + ۱/۴ (به شکل 2/3+1/4 وارد کن)\\n• ۲۰ درصد از ۱۵۰\\n• ۲x + ۳ = ۱۱\\n• عدد اول چیست؟\\n\\nسؤال را کوتاه‌تر یا با عبارت ریاضی بنویس.';
+}
+
+let assistantAttachmentText='';
+let assistantAttachmentNames=[];
+let lastAssistantAnswer='';
+function setAIStatus(t){const e=document.getElementById('aiStatus');if(e)e.textContent=t;}
+function handleAssistantFiles(files){
+ const preview=document.getElementById('attachPreview');preview.innerHTML='';assistantAttachmentText='';assistantAttachmentNames=[];
+ Array.from(files||[]).forEach(file=>{
+  assistantAttachmentNames.push(file.name);
+  const line=document.createElement('div');line.textContent='📎 '+file.name+' ('+Math.round(file.size/1024)+' KB)';preview.appendChild(line);
+  if(file.type.startsWith('image/')){
+   const img=document.createElement('img');img.alt='پیش‌نمایش تصویر پیوست‌شده';img.src=URL.createObjectURL(file);preview.appendChild(img);
+  }else if(/\.(txt|md|csv|json)$/i.test(file.name)){
+   const reader=new FileReader();reader.onload=()=>{assistantAttachmentText+=`\n\n[محتوای فایل ${file.name}]\n`+String(reader.result||'').slice(0,12000);};reader.readAsText(file);
+  }else{
+   const note=document.createElement('small');note.textContent='محتوای این نوع فایل در حالت آفلاین خوانده نمی‌شود.';preview.appendChild(note);
+  }
+ });
+ preview.style.display=files&&files.length?'block':'none';
+ if(files&&files.length)setAIStatus('پیوست اضافه شد. برای استفاده از متن فایل، سؤال خود را بنویسید و ارسال کنید.');
+}
+function startVoiceInput(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){setAIStatus('ورودی صوتی در این مرورگر پشتیبانی نمی‌شود. می‌توانید از تایپ صوتی صفحه‌کلید گوشی استفاده کنید.');return;}
+ const rec=new SR();rec.lang='fa-IR';rec.interimResults=false;rec.maxAlternatives=1;
+ setAIStatus('در حال شنیدن صدای شما...');
+ rec.onresult=e=>{const transcript=e.results[0][0].transcript;const q=document.getElementById('question');q.value=(q.value+' '+transcript).trim();setAIStatus('گفتار به متن تبدیل شد؛ برای دریافت پاسخ، ارسال را بزنید.');};
+ rec.onerror=()=>setAIStatus('دریافت صدا انجام نشد؛ مجوز میکروفون و پشتیبانی مرورگر را بررسی کنید.');
+ rec.onend=()=>{};try{rec.start();}catch(e){setAIStatus('میکروفون در حال استفاده است یا اجازه دسترسی داده نشده است.');}
+}
+function speakLastAnswer(){
+ if(!lastAssistantAnswer){setAIStatus('هنوز پاسخی برای پخش وجود ندارد.');return;}
+ if(!('speechSynthesis' in window)){setAIStatus('پخش گفتار در این مرورگر پشتیبانی نمی‌شود.');return;}
+ window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastAssistantAnswer);u.lang='fa-IR';u.rate=.9;window.speechSynthesis.speak(u);
+}
+function showImageGenerationInfo(){
+ setAIStatus('ساخت تصویر در این نسخه فعال نیست؛ برای فعال‌سازی واقعی باید سرویس تولید تصویر آنلاین و اتصال امن سرور اضافه شود. دکمه صرفاً وضعیت قابلیت را توضیح می‌دهد.');
+}
+
+function addMessage(text,kind){const chat=document.getElementById('chat'),div=document.createElement('div');div.className='msg '+kind;div.textContent=text;chat.appendChild(div);chat.scrollTop=chat.scrollHeight;}
+function checkAI(){const el=document.getElementById('aiStatus');if(el)el.textContent='● دستیار ریاضی آفلاین آماده است؛ نیازی به اینترنت یا سرور نیست.';}
+async function ask(){
+ const input=document.getElementById('question'),button=document.getElementById('askButton'),typed=input.value.trim();
+ const q=typed+(assistantAttachmentText?'\n\nمتن پیوست:\n'+assistantAttachmentText:'');
+ if(!typed&&!assistantAttachmentText&&!assistantAttachmentNames.length)return;
+ addMessage((typed||'لطفاً پیوست را بررسی کن')+(assistantAttachmentNames.length?'\nپیوست: '+assistantAttachmentNames.join('، '):''),'user');input.value='';button.disabled=true;button.textContent='در حال حل سؤال...';
+ try{
+  const answer=typed?offlineMathAnswer(q):'فایل پیوست شد. برای اینکه بتوانم کمک کنم، سؤال مشخصی درباره متن فایل بنویس. تصویرها در نسخه آفلاین فعلی قابل تحلیل محتوایی نیستند.';
+  lastAssistantAnswer=answer;
+  addMessage(answer,'bot');
+ }catch(e){addMessage('نتوانستم این عبارت را تشخیص بدهم. لطفاً آن را به شکل ریاضی ساده‌تری بنویس.','bot');}
+ finally{button.disabled=false;button.textContent='حل سؤال';input.focus();}
+}
+document.getElementById('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask();}});
+checkAI();
+init();
+</script></body></html>
